@@ -40,7 +40,7 @@ public class OrderValidator {
         Product product = productRepository.findById(raw.productId())
                 .orElseThrow(() -> new IllegalArgumentException("product " + raw.productId() + " not found"));
         int quantity = normalizeQuantity(raw.quantity());
-        return new OrderLine(product.getName(), product.getPrice(), quantity);
+        return new OrderLine(product.getId(), product.getPrice(), quantity);
     }
 
     private int normalizeQuantity(Integer quantity) {

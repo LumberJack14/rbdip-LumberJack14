@@ -2,5 +2,5 @@ package com.rbdip.bookstore.order;
 
 import java.math.BigDecimal;
 
-public record OrderLine(String productName, BigDecimal unitPrice, int quantity) {
+public record OrderLine(Long productId, BigDecimal unitPrice, int quantity) {
 }
