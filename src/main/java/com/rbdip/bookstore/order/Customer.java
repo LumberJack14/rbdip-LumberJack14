@@ -15,8 +15,11 @@ public class Customer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "full_name", nullable = false)
-    private String fullName;
+    @Column(name = "first_name", nullable = false)
+    private String firstName;
+
+    @Column(name = "last_name", nullable = false)
+    private String lastName;
 
     private String address;
 
@@ -26,7 +29,12 @@ public class Customer {
     }
 
     public Customer(String fullName, String address, String phone) {
-        this.fullName = fullName;
+        int separator = fullName.indexOf(' ');
+        if (separator == fullName.length() - 1) {
+            separator = -1;
+        }
+        firstName = separator < 0 ? fullName : fullName.substring(0, separator);
+        lastName = separator < 0 ? "" : fullName.substring(separator + 1);
         this.address = address;
         this.phone = phone;
     }
@@ -36,7 +44,7 @@ public class Customer {
     }
 
     public String getFullName() {
-        return fullName;
+        return lastName.isEmpty() ? firstName : firstName + " " + lastName;
     }
 
     public String getAddress() {
